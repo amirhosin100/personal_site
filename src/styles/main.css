@@ -1,0 +1,43 @@
+/* Preserve browser defaults used by the original design; omit Preflight. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme {
+  --font-dastkhat: Dastkhat, sans-serif;
+  --color-ink: #111;
+}
+
+/* Inclusive breakpoints match the original layout, including boundary widths. */
+@custom-variant tablet (@media (max-width: 900px));
+@custom-variant mobile (@media (max-width: 760px));
+@custom-variant compact (@media (max-width: 460px));
+
+@layer base {
+  @font-face {
+    font-family: Dastkhat;
+    src: url("../assets/fonts/Dastkhat.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+  }
+
+  * {
+    @apply box-border;
+  }
+
+  button, a, label {
+    @apply cursor-pointer text-inherit;
+  }
+
+  button {
+    @apply border-0 bg-transparent bg-none p-0 [font:inherit];
+  }
+
+  a {
+    @apply no-underline;
+  }
+
+  button:hover, a:hover {
+    @apply opacity-[0.68];
+  }
+}
