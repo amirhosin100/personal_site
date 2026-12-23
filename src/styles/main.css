@@ -1,46 +1,8 @@
-/* Preserve browser defaults used by the original design; omit Preflight. */
+/* Keep browser-default typography by omitting Tailwind Preflight. */
 @layer theme, base, components, utilities;
+
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
-
-@theme {
-  --font-dastkhat: Dastkhat, sans-serif;
-  --color-ink: #111;
-  --animate-enter-page: enter-page 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
-
-  @keyframes enter-page {
-    from { opacity: 0; transform: translateY(14px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-}
-
-/* Inclusive breakpoints match the original layout, including boundary widths. */
-@custom-variant tablet (@media (max-width: 900px));
-@custom-variant mobile (@media (max-width: 760px));
-@custom-variant compact (@media (max-width: 460px));
-
-@layer base {
-  @font-face {
-    font-family: Dastkhat;
-    src: url("../assets/fonts/Dastkhat.woff2") format("woff2");
-    font-weight: 100 900;
-    font-display: swap;
-  }
-
-  * {
-    @apply box-border;
-  }
-
-  button, a, label {
-    @apply cursor-pointer text-inherit;
-  }
-
-  button {
-    @apply border-0 bg-transparent bg-none p-0 [font:inherit];
-  }
-
-  a {
-    @apply no-underline;
-  }
-
-}
+@import "./theme.css";
+@import "./base.css";
+@import "./components.css";

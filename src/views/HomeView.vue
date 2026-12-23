@@ -5,7 +5,7 @@ import AboutPopover from '@/components/home/AboutPopover.vue'
 </script>
 
 <template>
-  <main>
+  <main id="main-content" tabindex="-1">
     <HeroSection />
   </main>
   <ProjectsPopover />

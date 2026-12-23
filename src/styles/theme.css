@@ -1,0 +1,107 @@
+/* Design tokens: edit these values to update the whole site. */
+@theme {
+  --font-dastkhat: Dastkhat, sans-serif;
+  --spacing: 4px;
+  --spacing-icon: 24px;
+  --spacing-icon-code-width: 40px;
+  --spacing-icon-code-height: 36px;
+  --spacing-icon-arrow: 22px;
+  --spacing-icon-github: 25px;
+  --spacing-icon-diagonal: 19px;
+
+  --color-ink: #111;
+  --color-focus: var(--color-ink);
+  --color-muted: #555;
+  --color-surface: #fff;
+  --color-border: #ddd;
+  --color-hover: #f5f5f5;
+  --color-control-hover: #eee;
+  --color-primary-hover: #303030;
+  --color-decoration: #777;
+  --color-backdrop: #0009;
+
+  --text-body: 17px;
+  --text-body-mobile: 15px;
+  --text-brand: 26px;
+  --text-brand-mobile: 20px;
+  --text-action: 18px;
+  --text-action-tablet: 16px;
+  --text-copy: clamp(16px, 1.35vw, 20px);
+  --text-greeting: clamp(17px, 1.5vw, 22px);
+  --text-headline: min(5.5vw, 68px);
+  --text-headline-mobile: clamp(36px, 11.5vw, 60px);
+  --leading-body: 1.7;
+  --leading-copy: 2;
+  --leading-headline: 1.26;
+  --font-weight-action: 650;
+
+  --radius-pill: 50px;
+  --radius-portrait: 26px;
+  --radius-popover: 20px;
+  --shadow-action: 0 8px 18px -10px #1119;
+  --ease-ui: cubic-bezier(0, 0, 0.2, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-enter-page: enter-page var(--duration-enter) var(--ease-enter) both;
+  --animate-enter-portrait: enter-page var(--duration-portrait-enter) var(--ease-enter) both;
+
+  @keyframes enter-page {
+    from {
+      opacity: 0;
+      transform: translateY(var(--motion-enter));
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+:root {
+  --page-width: min(87%, 1300px);
+  --header-height: 104px;
+  --hero-columns: 48% 45%;
+  --copy-width: 24em;
+  --headline-margin: 0.24em;
+  --nav-gap: clamp(26px, 4vw, 66px);
+  --portrait-width: 90%;
+  --portrait-max-width: 430px;
+  --portrait-decoration-size: 38%;
+  --portrait-inset: 6%;
+  --dot-radius: 1px;
+  --dot-edge: 1.5px;
+  --dot-spacing: 14px;
+  --popover-width: min(92%, 480px);
+  --popover-max-height: 85svh;
+
+  --duration-ui: 200ms;
+  --duration-icon: 300ms;
+  --duration-portrait: 500ms;
+  --duration-enter: 650ms;
+  --duration-portrait-enter: 800ms;
+  --motion-lift: 3px;
+  --motion-icon: 5px;
+  --motion-contact: 2px;
+  --motion-enter: 14px;
+  --motion-press: 0.97;
+  --motion-rotate: 8deg;
+  --motion-brand-rotate: 6deg;
+  --motion-close-rotate: 90deg;
+  --border-width: 1px;
+  --focus-width: 2px;
+  --focus-offset: 6px;
+}
+
+/* Inclusive maximum widths preserve the existing responsive layout. */
+@custom-variant tablet (@media (max-width: 900px));
+@custom-variant mobile (@media (max-width: 760px));
+@custom-variant compact (@media (max-width: 460px));
+
+:root {
+  @variant mobile {
+    --page-width: 89%;
+    --header-height: 82px;
+    --hero-columns: 100%;
+    --portrait-width: 86%;
+  }
+}

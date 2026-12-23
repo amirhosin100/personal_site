@@ -1,0 +1,44 @@
+@layer base {
+  @font-face {
+    font-family: Dastkhat;
+    src: url("../assets/fonts/Dastkhat.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply m-auto bg-surface font-dastkhat text-body leading-body font-medium text-ink;
+
+    width: var(--page-width);
+
+    @variant mobile {
+      @apply text-body-mobile;
+    }
+  }
+
+  a,
+  button {
+    color: inherit;
+    cursor: pointer;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+  }
+
+  :where(a, button):focus-visible {
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: var(--focus-offset);
+  }
+}
