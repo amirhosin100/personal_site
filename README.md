@@ -30,14 +30,12 @@ src/
 ├── components/
 │   ├── layout/           # Header and shared layout components
 │   ├── home/             # Introduction, portrait, and home page popovers
-│   └── ui/               # Reusable icons and popover component
+│   └── ui/               # Reusable buttons, icons, and popovers
 ├── data/
 │   ├── profile.js        # Personal details, introduction, and contact links
 │   └── projects.js       # Project list
 ├── styles/
-│   ├── theme.css         # Design tokens and responsive breakpoints
-│   ├── base.css          # Font, element defaults, and keyboard focus
-│   ├── components.css    # Shared component styles and interaction states
+│   ├── base.css          # All custom styles, design tokens, and responsive rules
 │   └── main.css          # CSS entry point and layer order
 ├── views/HomeView.vue    # Home page composition
 ├── App.vue               # Application shell
