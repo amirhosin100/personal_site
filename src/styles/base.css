@@ -21,6 +21,7 @@
 
   --text-body: 17px;
   --text-body-mobile: 15px;
+  --text-section: clamp(28px, 3vw, 40px);
   --text-brand: 26px;
   --text-brand-mobile: 20px;
   --text-action: 18px;
@@ -70,6 +71,8 @@
   --dot-radius: 1px;
   --dot-edge: 1.5px;
   --dot-spacing: 14px;
+  --duration-decoration-float: 9s;
+  --decoration-opacity: 0.3;
   --popover-width: min(92%, 480px);
   --popover-max-height: 85svh;
 
@@ -78,6 +81,7 @@
   --duration-portrait: 500ms;
   --duration-enter: 650ms;
   --duration-portrait-enter: 800ms;
+  --motion-logo-scale: 1.14;
   --motion-lift: 3px;
   --motion-icon: 5px;
   --motion-enter: 14px;
@@ -104,6 +108,12 @@
 }
 
 @layer base {
+  html {
+    @variant motion-safe {
+      scroll-behavior: smooth;
+    }
+  }
+
   @font-face {
     font-family: Dastkhat;
     src: url("../assets/fonts/Dastkhat.woff2") format("woff2");
@@ -201,6 +211,123 @@
   .hero {
     min-height: calc(100svh - var(--header-height));
     grid-template-columns: var(--hero-columns);
+  }
+
+  .about-section {
+    position: relative;
+    isolation: isolate;
+    border-inline: 0;
+    border-bottom: 0;
+    scroll-margin-block-start: --spacing(8);
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 48%;
+      height: 65%;
+      opacity: var(--decoration-opacity);
+      mask-image: radial-gradient(ellipse at center, #000 25%, transparent 72%);
+      pointer-events: none;
+
+      @variant motion-safe {
+        animation: about-dots-float var(--duration-decoration-float) ease-in-out infinite alternate;
+      }
+
+      @variant mobile {
+        width: 80%;
+        height: 42%;
+      }
+    }
+
+    &::before {
+      top: var(--dot-spacing);
+      right: var(--dot-spacing);
+    }
+
+    &::after {
+      bottom: var(--dot-spacing);
+      left: var(--dot-spacing);
+      animation-direction: alternate-reverse;
+    }
+  }
+
+  @keyframes about-dots-float {
+    from {
+      transform: translate(calc(-1 * var(--motion-icon)), calc(-1 * var(--motion-icon)));
+    }
+
+    to {
+      transform: translate(var(--motion-icon), var(--motion-icon));
+    }
+  }
+
+  .technology-card {
+    background-color: var(--color-hover);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    --logo-rotation: var(--motion-rotate);
+
+    &:nth-child(even) {
+      --logo-rotation: calc(-1 * var(--motion-rotate));
+    }
+
+    img {
+      position: relative;
+      z-index: 1;
+    }
+
+    @variant motion-safe {
+      transition:
+        transform var(--duration-icon) var(--ease-enter),
+        box-shadow var(--duration-icon) var(--ease-ui),
+        background-color var(--duration-icon) var(--ease-ui);
+
+      img {
+        transition: transform var(--duration-portrait) var(--ease-enter);
+      }
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(110deg, transparent 20%, var(--color-surface) 50%, transparent 80%);
+        transform: translateX(-150%) skewX(-15deg);
+        transition: transform var(--duration-enter) var(--ease-enter);
+        pointer-events: none;
+      }
+    }
+
+    @variant hover {
+      background-color: var(--color-ink);
+
+      @variant motion-safe {
+        transform: translateY(calc(-1 * var(--motion-lift)));
+        box-shadow: var(--shadow-action);
+
+        img {
+          transform: translateY(calc(-1 * var(--motion-icon))) rotate(var(--logo-rotation)) scale(var(--motion-logo-scale));
+        }
+
+        &::before {
+          transform: translateX(150%) skewX(-15deg);
+        }
+      }
+    }
+
+    &:active {
+      background-color: var(--color-ink);
+
+      @variant motion-safe {
+        transform: scale(var(--motion-press));
+
+        img {
+          transform: rotate(var(--logo-rotation)) scale(var(--motion-logo-scale));
+        }
+      }
+    }
   }
 
   .headline {
@@ -345,6 +472,16 @@
     }
   }
 
+  .portrait::before,
+  .about-section::before,
+  .about-section::after {
+    background-image: radial-gradient(
+      var(--color-decoration) var(--dot-radius),
+      transparent var(--dot-edge)
+    );
+    background-size: var(--dot-spacing) var(--dot-spacing);
+  }
+
   .portrait {
     width: var(--portrait-width);
 
@@ -356,11 +493,6 @@
       left: calc(-1 * var(--portrait-inset));
       width: var(--portrait-decoration-size);
       height: var(--portrait-decoration-size);
-      background-image: radial-gradient(
-        var(--color-decoration) var(--dot-radius),
-        transparent var(--dot-edge)
-      );
-      background-size: var(--dot-spacing) var(--dot-spacing);
     }
 
     @variant mobile {

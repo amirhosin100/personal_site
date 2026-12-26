@@ -73,7 +73,7 @@ onUnmounted(() => {
       <div class="nav-links">
         <a class="interactive nav-current" href="./" aria-current="page">خانه</a>
         <BaseButton popovertarget="projects">پروژه‌ها</BaseButton>
-        <BaseButton popovertarget="about">درباره من</BaseButton>
+        <a class="interactive" href="#about">درباره من</a>
       </div>
 
       <div class="flex items-center gap-3 mobile:gap-2">

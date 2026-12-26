@@ -56,7 +56,7 @@ src/
 │   └── images/           # Optimized WebP and original PNG portrait
 ├── components/
 │   ├── layout/           # Header and shared layout components
-│   ├── home/             # Introduction, portrait, and home page popovers
+│   ├── home/             # Hero, about section, portrait, and projects popover
 │   └── ui/               # Reusable buttons, icons, and popovers
 ├── data/
 │   ├── profile.js        # Personal details, introduction, and contact links
@@ -68,3 +68,13 @@ src/
 ├── App.vue               # Application shell
 └── main.js               # Vue entry point
 ```
+
+The About section reads its plain-text biography from `profile.aboutText` and
+its technology list from `profile.skills` in `src/data/profile.js`. These fields
+can later be supplied by a backend; no API endpoint is required yet. The header
+links directly to `#about`, and the section is included in prerendered HTML.
+
+Technology logos (except the custom OOP class-diagram symbol) are local SVG assets from [Devicon v2.17.0](https://github.com/devicons/devicon/tree/v2.17.0),
+with its license retained in `src/assets/icons/technologies/LICENSE`.
+`TechnologyLogo.vue` maps the plain skill names to local images, retaining alt
+text and native title labels. When adding a skill, add its SVG and mapping too.
