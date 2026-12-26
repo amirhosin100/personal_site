@@ -68,4 +68,3 @@ src/
 ├── App.vue               # Application shell
 └── main.js               # Vue entry point
 ```
-

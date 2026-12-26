@@ -1,5 +1,10 @@
-import { createApp } from 'vue'
+import { createApp, createSSRApp } from 'vue'
 import App from './App.vue'
 import './styles/main.css'
 
-createApp(App).mount('#app')
+const container = document.querySelector('#app')
+const app = container.querySelector('main')
+  ? createSSRApp(App)
+  : createApp(App)
+
+app.mount(container)

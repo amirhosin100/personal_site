@@ -35,6 +35,7 @@ jobs:
       - name: Build
         run: npm run build
         env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
           VITE_BASE_PATH: ${{ steps.pages.outcome == 'success' && format('{0}/', steps.pages.outputs.base_path) || (github.event.repository.name == format('{0}.github.io', github.repository_owner) && '/' || format('/{0}/', github.event.repository.name)) }}
 
       - name: Upload Pages artifact

@@ -12,15 +12,15 @@ import { profile } from '@/data/profile'
   >
     <div class="motion-safe:animate-enter-page">
       <div class="flex items-center gap-3.5 text-greeting before:h-px before:w-10 before:bg-current before:content-['']">
-        {{ profile.greeting }}
+        سلام من {{ profile.name  }}هستم
       </div>
-      <h1
+      <h2
         id="headline"
         class="headline mx-0 text-headline leading-headline font-black mobile:text-headline-mobile"
       >
         {{ profile.title[0] }}<br>
         {{ profile.title[1] }}
-      </h1>
+      </h2>
       <p class="body-copy">{{ profile.introduction }}</p>
       <div class="mt-8.5 flex items-center gap-8.5 tablet:gap-4.5 mobile:mt-5.5 mobile:gap-6 compact:gap-3.75">
         <BaseButton variant="primary" popovertarget="projects">
