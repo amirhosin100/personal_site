@@ -12,7 +12,7 @@ import { profile } from '@/data/profile'
   >
     <div class="motion-safe:animate-enter-page">
       <div class="flex items-center gap-3.5 text-greeting before:h-px before:w-10 before:bg-current before:content-['']">
-        سلام من {{ profile.name  }}هستم
+        سلام من {{ profile.name  }} هستم
       </div>
       <h2
         id="headline"
