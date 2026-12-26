@@ -27,7 +27,7 @@ import { profile } from '@/data/profile'
       <h3 id="skills-title" class="m-0 mb-2 text-brand-mobile font-bold">تخصص‌ها و ابزارها</h3>
       <p class="m-0 mb-6 text-muted">تکنولوژی‌هایی که با آن‌ها کار می‌کنم</p>
       <ul
-        class="m-0 grid list-none grid-cols-4 gap-3 p-0 tablet:grid-cols-3 mobile:grid-cols-4 compact:grid-cols-3"
+        class="m-0 grid list-none grid-cols-4 gap-3 p-0 tablet:grid-cols-3 mobile:grid-cols-4 compact:grid-cols-4"
         aria-labelledby="skills-title"
       >
         <li
