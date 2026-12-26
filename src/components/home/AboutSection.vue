@@ -12,22 +12,22 @@ import { profile } from '@/data/profile'
     tabindex="-1"
   >
     <div>
-      <h2 id="about-title" class="m-0 mb-6 text-section font-black">کمی درباره من</h2>
+      <h2 id="about-title" class="m-0 mb-6 text-section font-black"> درباره من</h2>
       <p class="m-0 whitespace-pre-line text-copy leading-copy font-normal text-muted">{{ profile.aboutText }}</p>
       <a
         class="group interactive mt-8 inline-flex items-center gap-3 border-0 border-b border-solid border-ink pb-2 font-action"
         :href="profile.links.telegram"
       >
-        با من در ارتباط باش
+       بیا صحبت کنیم
         <AppIcon name="diagonal-arrow" class="icon-motion icon-diagonal" />
       </a>
     </div>
 
     <div class="rounded-popover border border-solid border-border p-8 compact:p-5">
       <h3 id="skills-title" class="m-0 mb-2 text-brand-mobile font-bold">تخصص‌ها و ابزارها</h3>
-      <p class="m-0 mb-6 text-muted">تکنولوژی‌هایی که با آن‌ها کار می‌کنم</p>
+      <p class="m-0 mb-6 text-muted">ابزار ها و تکنولوژی هایی که با آن‌ها کار می‌کنم</p>
       <ul
-        class="m-0 grid list-none grid-cols-4 gap-3 p-0 tablet:grid-cols-3 mobile:grid-cols-4 compact:grid-cols-3"
+        class="m-0 grid list-none grid-cols-4 gap-3 p-0 tablet:grid-cols-3 mobile:grid-cols-4 compact:grid-cols-4"
         aria-labelledby="skills-title"
       >
         <li
